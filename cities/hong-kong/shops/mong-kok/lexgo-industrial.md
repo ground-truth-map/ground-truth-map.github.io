@@ -17,6 +17,7 @@
 - [unverified]
 
 **Google Maps:** https://maps.google.com/?cid=6629131202345467221
+**Coordinates:** 22.315561, 114.168294
 
 **Source:** HK Hardware group
 

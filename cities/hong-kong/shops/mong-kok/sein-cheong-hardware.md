@@ -19,6 +19,7 @@
 - Stock comes from an [HKTDC directory listing](https://sourcing.hktdc.com/en/Supplier-Store-Directory/Sein-Cheong-Hardware-Co-Ltd-/1X042FHA)
 
 **Google Maps:** https://maps.google.com/?cid=16264600902342212239
+**Coordinates:** 22.3148641, 114.168668
 
 **Source:** HK Hardware group
 

@@ -2,7 +2,7 @@
 
 **Chinese name:** 現代螺絲
 
-**Address:** [unverified — see Google Maps link below]
+**Address:** 15 Kam Lam Street, Mong Kok
 **Chinese address:** [unverified]
 
 **Neighbourhood:** Mong Kok
@@ -26,6 +26,7 @@
 
 **Source:** HK Hardware group
 **Google Maps:** https://maps.app.goo.gl/PbbaQ4nRMgvJR3qj7
+**Coordinates:** 22.3165553, 114.1669992
 
 **Recommended:** 2026-11
 **Verified:** not yet

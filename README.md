@@ -2,6 +2,8 @@
 
 The ground truth vs. what the map shows. A community wiki of hardware and fabrication knowledge for Hong Kong and Shenzhen.
 
+**Browse the map: <https://ground-truth-driver.github.io/>**
+
 ## Why
 
 A place may be pinned on a map, but what it stocks, what to ask for and whether it is worth the trip live in group chats and word of mouth. That knowledge does not compound. This wiki keeps it.

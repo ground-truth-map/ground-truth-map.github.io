@@ -17,6 +17,7 @@
 - Shop name and unit are unknown; the pin is on the building
 
 **Google Maps:** https://maps.google.com/?cid=17804453887202937378
+**Coordinates:** 22.3138252, 114.1689018
 
 **Source:** HK Hardware group
 

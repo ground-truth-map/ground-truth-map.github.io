@@ -10,13 +10,24 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) (what belongs, privacy, language), [CONT
 2. **Check for an existing Entry.** Search `cities/` for the English name, the Chinese name and the street address. If it exists, edit that file.
 3. **Write** one file per Shop or Cluster at `cities/<city>/shops/<neighbourhood>/<english-name>.md`, lowercase with hyphens. Use `unsorted` when the Neighbourhood is unknown. Done when every template field holds a sourced fact or `[unverified]`.
 4. **Show** your person the full Entry and get their OK before publishing anything under their account.
-5. **Open a pull request** from their fork against `main`. In the description, say where each fact came from.
+5. **Submit** against `main`, saying where each fact came from. By default, give your person a prefilled link (below). Open the pull request yourself from their fork only if they ask and you already have GitHub access.
+
+## Prefilled link
+
+For one new Entry:
+
+```
+https://github.com/Ground-Truth-Driver/Ground-Truth-Driver.github.io/new/main?filename=<path>&value=<content>
+```
+
+URL-encode both values with a tool, such as Python's `urllib.parse.quote(text, safe="")`. Tell your person to sign in to GitHub, open the link, check the text, choose to propose the new file and then create the pull request, pasting your note on sources into its description. The pull request is public under their username; say so before they submit. If the link is too long to open, give them the path and the text to paste.
 
 ## Facts
 
 Every fact traces to your person or to a page you opened and link in the Entry. Anything else is `[unverified]`.
 
 - **Google Maps link:** the link to that one place (its share link, or `https://maps.google.com/?cid=…`). Open it and confirm the pin's name. If you cannot, leave the link out.
+- **Coordinates:** copy them from the opened pin's URL (the numbers after `!3d` and `!4d`).
 - **Shared map lists:** each note belongs to one pin. Open the list and match them there; flattened page text shifts notes onto neighbouring places. A building or closed pin with a note may not be the Shop itself, so ask.
 - **Verified:** a date only when your person says they visited and gives it. Otherwise `not yet`.
 - **People:** write the group as the Source. Chat messages and reviews are summarised in your own words, without names.

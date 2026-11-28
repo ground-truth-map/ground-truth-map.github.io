@@ -22,6 +22,9 @@ Copy this file into `cities/<city>/shops/<neighbourhood>/`, rename it, and fill 
 **Notes:**
 - [What to ask for, tips, quirks, minimum orders]
 
+**Google Maps:** [link to this one place]
+**Coordinates:** [latitude, longitude of the pin, e.g. 22.3165, 114.1669; puts it on the site map]
+
 **Source:** [the group or channel, e.g. "HK Hardware group". Name a person only with their consent]
 
 **Recommended:** [YYYY-MM]

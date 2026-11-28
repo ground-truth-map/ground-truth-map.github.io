@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://unpkg.com; script-src 'unsafe-inline' https://unpkg.com; img-src data: https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<meta name="description" content="Hardware and fabrication places in Hong Kong and Shenzhen, with what the map pin does not tell you.">
+<title>ground-truth · hardware in Hong Kong and Shenzhen</title>
+<style>
+:root { --yellow:#ffd400; --black:#111; --white:#fff; --grey:#d9d9d4;
+  --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --heavy:"Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "PingFang HK", "Noto Sans TC", sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--yellow); color:var(--black); font:14px/1.5 var(--mono); }
+.wrap { max-width:1200px; margin:0 auto; padding:0 16px; }
+.tape { height:18px; background:repeating-linear-gradient(-45deg, var(--black) 0 18px, var(--yellow) 18px 36px); border-bottom:3px solid var(--black); }
+header { display:flex; flex-wrap:wrap; gap:16px 32px; align-items:flex-end; justify-content:space-between; padding:28px 0 20px; }
+h1 { margin:0; font:900 clamp(3.4rem, 13vw, 9.5rem)/.82 var(--heavy); text-transform:uppercase; letter-spacing:-.02em; }
+h1 small { display:block; font-size:.34em; letter-spacing:.28em; margin-top:.35em; }
+header p { max-width:26rem; margin:0; font-size:1rem; }
+a { color:inherit; text-underline-offset:3px; }
+.open { display:flex; flex-wrap:wrap; gap:0; margin-bottom:-3px; position:relative; }
+.open a { padding:14px 20px; border:3px solid var(--black); background:var(--black); color:var(--yellow); font:800 1.25rem var(--heavy); text-transform:uppercase; text-decoration:none; }
+.open a + a { background:var(--white); color:var(--black); }
+.open a:hover { background:var(--yellow); color:var(--black); }
+.mapbox { border:3px solid var(--black); background:var(--grey); }
+#map { height:min(62vh, 560px); min-height:320px; font-family:var(--mono); }
+#map .leaflet-tile-pane { filter:grayscale(1) contrast(1.15); }
+.pin { background:var(--yellow); border:2px solid var(--black); box-shadow:3px 3px 0 var(--black); font:800 12px/22px var(--mono); text-align:center; }
+#note { margin:8px 0 0; font-size:.78rem; }
+.controls { display:grid; gap:10px; margin-top:28px; }
+input { width:100%; padding:14px; font:inherit; font-size:1rem; color:inherit; background:var(--white); border:3px solid var(--black); border-radius:0; }
+input::placeholder { color:#555; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+button { font:700 .76rem var(--mono); text-transform:uppercase; color:var(--black); background:var(--white); border:2px solid var(--black); padding:6px 11px; cursor:pointer; }
+button:hover, button[aria-pressed="true"] { background:var(--black); color:var(--yellow); }
+:focus-visible { outline:3px dashed var(--black); outline-offset:3px; }
+#count { margin:24px 0 8px; font-weight:700; text-transform:uppercase; }
+.grid { border-top:3px solid var(--black); }
+.card { display:grid; grid-template-columns:90px minmax(0, 1fr); column-gap:20px; background:var(--white); border:3px solid var(--black); border-top:0; padding:20px; overflow-wrap:anywhere; scroll-margin:16px; }
+.card > * { grid-column:2; }
+.card:target { background:#fff6bf; }
+.card .num { grid-column:1; grid-row:1 / span 6; margin:0; font:900 3.6rem/1 var(--heavy); }
+[hidden] { display:none !important; }
+.where { justify-self:start; margin:0 0 8px; padding:1px 8px; background:var(--black); color:var(--yellow); font-weight:700; font-size:.72rem; text-transform:uppercase; }
+.zh { margin:0; font:900 clamp(2rem, 5vw, 3rem)/1.15 var(--heavy); }
+h3 { margin:0 0 8px; font:800 1.5rem/1.2 var(--heavy); text-transform:uppercase; }
+ul { margin:0 0 10px; padding-left:18px; }
+li::marker { content:"▪ "; }
+summary { cursor:pointer; font-weight:700; text-transform:uppercase; }
+dl { margin:8px 0 0; }
+dt { margin-top:10px; font-weight:700; text-transform:uppercase; font-size:.72rem; }
+dd { margin:0; }
+.card footer { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; align-items:center; margin-top:14px; padding-top:12px; border-top:2px dotted var(--black); }
+.status { font-size:.74rem; text-transform:uppercase; }
+.status.seen { background:var(--yellow); font-weight:700; padding:1px 8px; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.map { font-weight:700; }
+#empty { margin:0; padding:40px; text-align:center; background:var(--white); border:3px solid var(--black); border-top:0; }
+.end { margin-top:48px; padding:20px 0 40px; border-top:3px solid var(--black); }
+@media (max-width:600px) { .card { grid-template-columns:minmax(0, 1fr); } .card > *, .card .num { grid-column:1; grid-row:auto; } .card .num { font-size:2rem; } .open, .open a { width:100%; text-align:center; } }
+</style>
+</head>
+<body>
+<div class="tape"></div>
+<div class="wrap">
+<header>
+  <h1>Ground<small>Truth · 五金</small></h1>
+  <p>Hardware and fabrication in Hong Kong and Shenzhen, and what the map pin doesn’t tell you.</p>
+</header>
+<main>
+  <nav class="open" aria-label="Take these pins with you">
+    <a id="route" href="{{REPO}}" target="_blank" rel="noopener" hidden>Open pins in Google Maps ↗</a>
+    <a href="places.kml" download>Download KML</a>
+  </nav>
+  <div class="mapbox"><div id="map" role="region" aria-label="Map of places"></div></div>
+  <p id="note"></p>
+  <div class="controls" hidden>
+    <input type="search" id="q" placeholder="Search: screws, rubber, 五金, Reclamation…" aria-label="Search places">
+    <div class="chips" role="group" aria-label="City">{{CITIES}}</div>
+    <div class="chips" role="group" aria-label="Neighbourhood">{{HOODS}}</div>
+  </div>
+  <p id="count" aria-live="polite">{{COUNT}} places</p>
+  <div class="grid">
+{{CARDS}}
+  </div>
+  <p id="empty" hidden>Nothing here yet. <a href="{{REPO}}/blob/main/CONTRIBUTING.md">Add the first one.</a></p>
+</main>
+<footer class="end">
+  <p>Know a place? <a href="{{REPO}}/blob/main/CONTRIBUTING.md">Contribute</a>, or point your AI agent at <a href="{{REPO}}/blob/main/AGENTS.md">AGENTS.md</a>.</p>
+  <p>Content <a href="{{REPO}}/blob/main/LICENSE">CC BY 4.0</a>. No analytics. The map loads from OpenStreetMap and unpkg.</p>
+</footer>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const q = document.getElementById("q");
+const cards = [...document.querySelectorAll(".card")];
+const pick = { city: "", hood: "" };
+const buttons = (kind) => [...document.querySelectorAll(`[data-pick-${kind}]`)];
+
+// The map is an extra: the list works if Leaflet fails to load.
+const map = window.L ? L.map("map", { scrollWheelZoom: false }).setView([22.32, 114.17], 13) : null;
+const pins = new Map();
+if (map) {
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+  for (const card of cards.filter((c) => c.dataset.lat)) {
+    const label = document.createElement("a");
+    label.href = `#${card.id}`;
+    label.textContent = card.querySelector("h3").textContent;
+    const icon = L.divIcon({ className: "pin", html: String(+card.id.slice(1)), iconSize: [26, 26] });
+    pins.set(card, L.marker([card.dataset.lat, card.dataset.lng], { icon, title: label.textContent }).bindPopup(label));
+  }
+} else {
+  document.querySelector(".mapbox").hidden = true;
+}
+
+// Google Maps cannot create a saved list from a link, so the pins open as a route (11 stops at most).
+function sync() {
+  const placed = cards.filter((c) => !c.hidden && c.dataset.lat);
+  const stops = placed.slice(0, 11).map((c) => `${c.dataset.lat},${c.dataset.lng}`);
+  const route = document.getElementById("route");
+  route.hidden = stops.length === 0;
+  if (stops.length) {
+    const url = new URL("https://www.google.com/maps/dir/?api=1&travelmode=walking");
+    url.searchParams.set("destination", stops.pop());
+    if (stops.length) url.searchParams.set("origin", stops.shift());
+    if (stops.length) url.searchParams.set("waypoints", stops.join("|"));
+    route.href = url;
+  }
+  const missing = cards.filter((c) => !c.hidden).length - placed.length;
+  document.getElementById("note").textContent = `${placed.length} on the map` +
+    (missing ? `, ${missing} without a pin` : "") +
+    ". Google Maps opens them as a walking route (up to 11 stops; phone browsers may show fewer).";
+  if (!map) return;
+  for (const [card, pin] of pins) card.hidden ? pin.remove() : pin.addTo(map);
+  if (placed.length) map.fitBounds(placed.map((c) => [c.dataset.lat, c.dataset.lng]), { padding: [30, 30], maxZoom: 17, animate: false });
+}
+for (const button of document.querySelectorAll("[data-show]")) {
+  const card = button.closest(".card");
+  if (!map) { button.hidden = true; continue; }
+  button.addEventListener("click", () => {
+    document.querySelector(".mapbox").scrollIntoView({ block: "center" });
+    map.setView([card.dataset.lat, card.dataset.lng], 18, { animate: false });
+    pins.get(card).openPopup();
+  });
+}
+
+function apply() {
+  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  let shown = 0;
+  for (const card of cards) {
+    const text = card.textContent.toLowerCase();
+    card.hidden = !((!pick.city || card.dataset.city === pick.city)
+      && (!pick.hood || card.dataset.hood === pick.hood)
+      && words.every((word) => text.includes(word)));
+    if (!card.hidden) shown++;
+  }
+  for (const b of buttons("hood")) b.hidden = pick.city !== "" && !b.dataset.in.split(" ").includes(pick.city);
+  document.getElementById("count").textContent = `${shown} ${shown === 1 ? "place" : "places"}`;
+  document.getElementById("empty").hidden = shown > 0;
+  sync();
+}
+
+for (const kind of ["city", "hood"]) {
+  for (const button of buttons(kind)) {
+    button.addEventListener("click", () => {
+      const value = button.getAttribute(`data-pick-${kind}`);
+      pick[kind] = pick[kind] === value ? "" : value;
+      if (kind === "city") pick.hood = "";
+      for (const k of ["city", "hood"])
+        for (const b of buttons(k)) b.setAttribute("aria-pressed", b.getAttribute(`data-pick-${k}`) === pick[k]);
+      apply();
+    });
+  }
+}
+for (const button of document.querySelectorAll("[data-copy]")) {
+  button.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(button.dataset.copy); button.textContent = "Copied"; }
+    catch { button.textContent = "Copy failed"; }
+    setTimeout(() => { button.textContent = "Copy address"; }, 1500);
+  });
+}
+q.addEventListener("input", apply);
+document.querySelector(".controls").hidden = false;
+sync();
+</script>
+</body>
+</html>
