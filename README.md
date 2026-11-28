@@ -2,7 +2,7 @@
 
 The ground truth vs. what the map shows. A community wiki of hardware and fabrication knowledge for Hong Kong and Shenzhen.
 
-**Browse the map: <https://ground-truth-driver.github.io/>**
+**Browse the map: <https://ground-truth-map.github.io/>**
 
 ## Why
 

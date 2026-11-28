@@ -10,7 +10,7 @@ import re
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REPO = "https://github.com/Ground-Truth-Driver/Ground-Truth-Driver.github.io"
+REPO = "https://github.com/ground-truth-map/ground-truth-map.github.io"
 FIELD = re.compile(r"^\*\*(.+?):\*\*\s*(.*)$")
 LINK = re.compile(r"\[([^\]]+)\]\((https://[^\s)]+)\)")
 

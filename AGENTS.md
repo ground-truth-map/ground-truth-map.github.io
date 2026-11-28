@@ -17,7 +17,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) (what belongs, privacy, language), [CONT
 For one new Entry:
 
 ```
-https://github.com/Ground-Truth-Driver/Ground-Truth-Driver.github.io/new/main?filename=<path>&value=<content>
+https://github.com/ground-truth-map/ground-truth-map.github.io/new/main?filename=<path>&value=<content>
 ```
 
 URL-encode both values with a tool, such as Python's `urllib.parse.quote(text, safe="")`. Tell your person to sign in to GitHub, open the link, check the text, choose to propose the new file and then create the pull request, pasting your note on sources into its description. The pull request is public under their username; say so before they submit. If the link is too long to open, give them the path and the text to paste.
