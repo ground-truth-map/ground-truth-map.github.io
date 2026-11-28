@@ -1,22 +1,22 @@
-## Chup Kee (Brothers) Tools & Hardware Ltd
+## CYM Machine Shop
 
 **Chinese name:** [unverified]
 
-**Address:** [unverified]
+**Address:** Wang Cheong Factory Estate, 781 Lai Chi Kok Road, Cheung Sha Wan
 **Chinese address:** [unverified]
 
-**Neighbourhood:** [unverified]
+**Neighbourhood:** Cheung Sha Wan
 **Nearest MTR:** [unverified]
 
 **What they stock / what they do:**
-- Tools and hardware
+- Custom machining
 
 **Hours:** [unverified]
 
 **Notes:**
 - [unverified]
 
-**Google Maps (search):** https://www.google.com/maps/search/?q=Chup+Kee+Brothers+Tools+Hardware+Hong+Kong
+**Google Maps:** https://maps.google.com/?cid=676403688298362804
 
 **Source:** HK Hardware group
 

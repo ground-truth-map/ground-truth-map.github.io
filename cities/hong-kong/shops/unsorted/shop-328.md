@@ -14,9 +14,7 @@
 **Hours:** [unverified]
 
 **Notes:**
-- [unverified]
-
-**Google Maps (search):** https://www.google.com/maps/search/?q=Shop+328+hardware+Hong+Kong
+- Location unknown; "328" may be a unit or street number
 
 **Source:** HK Hardware group
 

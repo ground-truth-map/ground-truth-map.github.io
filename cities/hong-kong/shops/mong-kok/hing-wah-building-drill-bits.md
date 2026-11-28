@@ -1,4 +1,4 @@
-## CYM Machine Shop
+## Drill bits, Hing Wah Building
 
 **Chinese name:** [unverified]
 
@@ -9,14 +9,14 @@
 **Nearest MTR:** [unverified]
 
 **What they stock / what they do:**
-- Custom machining
+- Drill bits
 
 **Hours:** [unverified]
 
 **Notes:**
-- [unverified]
+- Shop name and unit are unknown; the pin is on the building
 
-**Google Maps (search):** https://www.google.com/maps/search/?q=CYM+Machine+Shop+260+Reclamation+St+Mong+Kok+Hong+Kong
+**Google Maps:** https://maps.google.com/?cid=17804453887202937378
 
 **Source:** HK Hardware group
 

@@ -8,4 +8,8 @@ Dense commercial and residential neighbourhood in Kowloon. Major shopping, elect
 - Canton Road hardware shops — cluster of hardware stores along Canton Road, good for odd screws and specialty fasteners
 - Hyundai Screws Manufacturing Co. Ltd. (現代螺絲) — specialty fasteners, all types of screws, nuts and bolts
 - Electronics markets (Sai Yeung Choi Street)
-- [CYM Machine Shop](cym-machine-shop.md) — custom machining
+- [Chup Kee (Brothers) Tools & Hardware](chup-kee-tools.md) — tools
+- [Kam Yuen Hang](kam-yuen-hang.md) — hardware
+- [Lexgo Industrial](lexgo-industrial.md) — rubber, hydraulics
+- [Sein Cheong Hardware](sein-cheong-hardware.md) — fixings and fasteners
+- [Hing Wah Building](hing-wah-building-drill-bits.md) — drill bits

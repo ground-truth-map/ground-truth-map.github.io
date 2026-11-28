@@ -1,22 +1,22 @@
-## Kam Yuen Hang
+## Lexgo Industrial Ltd
 
-**Chinese name:** 金源行五金
+**Chinese name:** 永和鋁鋼工程
 
-**Address:** [unverified]
+**Address:** 297 Reclamation Street, Mong Kok
 **Chinese address:** [unverified]
 
-**Neighbourhood:** [unverified]
+**Neighbourhood:** Mong Kok
 **Nearest MTR:** [unverified]
 
 **What they stock / what they do:**
-- Hardware
+- Rubber and hydraulic systems
 
 **Hours:** [unverified]
 
 **Notes:**
 - [unverified]
 
-**Google Maps (search):** https://www.google.com/maps/search/?q=金源行五金+hong+kong
+**Google Maps:** https://maps.google.com/?cid=6629131202345467221
 
 **Source:** HK Hardware group
 

@@ -2,21 +2,23 @@
 
 **Chinese name:** [unverified]
 
-**Address:** [unverified]
+**Address:** G/F, 221 Reclamation Street, Yau Ma Tei
 **Chinese address:** [unverified]
 
-**Neighbourhood:** [unverified]
+**Neighbourhood:** Yau Ma Tei
 **Nearest MTR:** [unverified]
 
 **What they stock / what they do:**
 - Building materials, specialising in metal wire
+
+**Phone:** +852 2780 4166
 
 **Hours:** [unverified]
 
 **Notes:**
 - [unverified]
 
-**Google Maps (search):** https://www.google.com/maps/search/?q=Choy+Hang+Fung+Metal+Wire+Hong+Kong
+**Google Maps:** https://maps.google.com/?cid=11149136733406890755
 
 **Source:** HK Hardware group
 

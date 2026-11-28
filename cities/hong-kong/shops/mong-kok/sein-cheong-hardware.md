@@ -2,21 +2,23 @@
 
 **Chinese name:** [unverified]
 
-**Address:** 308-310 Reclamation Street, Yau Ma Tei (unverified)
+**Address:** Ying Fat Building, 308-310 Reclamation Street, Mong Kok
 **Chinese address:** [unverified]
 
-**Neighbourhood:** Yau Ma Tei
+**Neighbourhood:** Mong Kok
 **Nearest MTR:** [unverified]
 
 **What they stock / what they do:**
 - Fixing anchors, thread repair tools, hex bolts and screws (unverified, from a trade directory)
 
+**Phone:** +852 2780 7510
+
 **Hours:** [unverified]
 
 **Notes:**
-- Address and stock come from an [HKTDC directory listing](https://sourcing.hktdc.com/en/Supplier-Store-Directory/Sein-Cheong-Hardware-Co-Ltd-/1X042FHA)
+- Stock comes from an [HKTDC directory listing](https://sourcing.hktdc.com/en/Supplier-Store-Directory/Sein-Cheong-Hardware-Co-Ltd-/1X042FHA)
 
-**Google Maps (search):** https://www.google.com/maps/search/?q=Sein+Cheong+Hardware+Hong+Kong
+**Google Maps:** https://maps.google.com/?cid=16264600902342212239
 
 **Source:** HK Hardware group
 

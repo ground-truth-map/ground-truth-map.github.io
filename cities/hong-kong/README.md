@@ -5,9 +5,10 @@ Hardware and fabrication knowledge for Hong Kong: what the map pin does not tell
 ## Neighbourhoods
 
 - **Aberdeen** — general hardware
-- **Mong Kok** — fasteners, custom machining
+- **Cheung Sha Wan** — custom machining
+- **Mong Kok** — hardware, tools, fasteners, rubber
 - **Sham Shui Po** — electronics, hardware, LED strips
-- **Yau Ma Tei** — fixings and fasteners
+- **Yau Ma Tei** — metal wire, building materials
 
 Entries whose Neighbourhood is not yet known sit in `shops/unsorted/`.
 
