@@ -1,0 +1,19 @@
+# Requires the Mergify app. Anything not matched here waits for a maintainer.
+pull_request_rules:
+  - name: Auto-merge new entries from trusted contributors
+    conditions:
+      - base=main
+      - -draft
+      - label!=needs-review
+      # Trusted contributors: add one "- author=username" line each after 5 merged PRs.
+      - or:
+          - author=no_trusted_contributors_yet
+      - check-success=validate
+      - check-success=add-only
+      - "-files~=^(?!cities/)"
+      - "-modified-files~=."
+      - "-removed-files~=."
+      - "#files<=10"
+    actions:
+      merge:
+        method: squash

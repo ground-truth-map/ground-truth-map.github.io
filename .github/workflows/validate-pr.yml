@@ -1,0 +1,57 @@
+name: Validate PR
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  BASE: ${{ github.event.pull_request.base.sha }}
+  HEAD: ${{ github.event.pull_request.head.sha }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check changed entries
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff -z --no-renames --name-only --diff-filter=AM "$BASE...$HEAD" > changed
+          fail=0
+          while IFS= read -r -d '' f; do
+            [[ "$f" == cities/* ]] || continue
+            if [[ "$f" != *.md || -L "$f" ]]; then
+              echo "ERROR: $f: only Markdown files are allowed under cities/"; fail=1; continue
+            fi
+            [[ "$(basename "$f")" == README.md ]] && continue
+            if [[ ! "$f" =~ ^cities/[^/]+/shops/[^/]+/[^/]+\.md$ ]]; then
+              echo "ERROR: $f must be cities/<city>/shops/<neighbourhood>/<name>.md"; fail=1
+            fi
+            if ! grep -qF '**Source:**' "$f"; then
+              echo "ERROR: $f needs a Source field"; fail=1
+            fi
+          done < changed
+          exit $fail
+
+  add-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Passes only if the PR just adds files under cities/
+        shell: bash
+        run: |
+          set -euo pipefail
+          changes=$(git -c core.quotePath=false diff --no-renames --name-status "$BASE...$HEAD")
+          test -n "$changes"
+          if grep -vE $'^A\t"?cities/' <<<"$changes"; then
+            echo "Needs maintainer review"; exit 1
+          fi
