@@ -8,7 +8,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) (what belongs, privacy, language), [CONT
 
 1. **Collect.** Ask your person what the place is, where it is, what it stocks, what is worth knowing, which group or channel the knowledge came from, and whether they have visited. Ask once, in one message. Done when you have a name, a City, something it stocks and a Source.
 2. **Check for an existing Entry.** Search `cities/` for the English name, the Chinese name and the street address. If it exists, edit that file.
-3. **Write** one file per Shop or Cluster at `cities/<city>/shops/<neighbourhood>/<english-name>.md`, lowercase with hyphens. Use `unsorted` when the Neighbourhood is unknown. Done when every template field holds a sourced fact or `[unverified]`.
+3. **Write** one file per Shop or Cluster at `cities/<city>/shops/<neighbourhood>/<english-name>.md`, lowercase with hyphens. Use `unsorted` when the Neighbourhood is unknown, and `multiple` for a business with branches in several. Done when every template field holds a sourced fact or `[unverified]`.
 4. **Show** your person the full Entry and get their OK before publishing anything under their account.
 5. **Submit** against `main`, saying where each fact came from. By default, give your person a prefilled link (below). Open the pull request yourself from their fork only if they ask and you already have GitHub access.
 

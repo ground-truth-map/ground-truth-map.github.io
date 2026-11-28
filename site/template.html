@@ -1,78 +1,139 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="solarized-dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://unpkg.com; script-src 'unsafe-inline' https://unpkg.com; img-src data: https://tile.openstreetmap.org">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <meta name="description" content="Hardware and fabrication places in Hong Kong and Shenzhen, with what the map pin does not tell you.">
+<script>try { for (const k of ["theme", "lang"]) { const v = localStorage.getItem(k); if (v) document.documentElement.dataset[k] = v; } } catch {}</script>
 <title>ground-truth · hardware in Hong Kong and Shenzhen</title>
 <style>
-:root { --yellow:#ffd400; --black:#111; --white:#fff; --grey:#d9d9d4;
+/* Hazard is the base; every other style only overrides these. */
+:root { --bg:#ffd400; --ink:#111; --panel:#fff; --head:#111; --line:#111; --solid:#111; --solid-ink:#ffd400;
+  --mark:#ffd400; --mark-ink:#111; --hot:#fff6bf; --media:#d9d9d4; --map:grayscale(1) contrast(1.15);
+  --tape:repeating-linear-gradient(-45deg, #111 0 18px, #ffd400 18px 36px);
   --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --heavy:"Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "PingFang HK", "Noto Sans TC", sans-serif; }
+/* Solarized palette by Ethan Schoonover, as in github.com/sellout/emacs-color-theme-solarized */
+[data-theme="solarized-light"] { --bg:#fdf6e3; --ink:#657b83; --panel:#eee8d5; --head:#586e75; --line:#93a1a1; --solid:#073642; --solid-ink:#eee8d5;
+  --mark:#b58900; --mark-ink:#002b36; --hot:#fdf6e3; --media:#eee8d5; --map:sepia(.55) saturate(.8) brightness(.97);
+  --tape:linear-gradient(90deg, #b58900 0 12.5%, #cb4b16 0 25%, #dc322f 0 37.5%, #d33682 0 50%, #6c71c4 0 62.5%, #268bd2 0 75%, #2aa198 0 87.5%, #859900 0); }
+[data-theme="solarized-dark"] { color-scheme:dark; --bg:#002b36; --ink:#93a1a1; --panel:#073642; --head:#eee8d5; --line:#586e75; --solid:#2aa198; --solid-ink:#002b36;
+  --mark:#b58900; --mark-ink:#002b36; --hot:#002b36; --media:#073642; --map:invert(1) hue-rotate(180deg) sepia(.35) hue-rotate(150deg) brightness(.85);
+  --tape:linear-gradient(90deg, #b58900 0 12.5%, #cb4b16 0 25%, #dc322f 0 37.5%, #d33682 0 50%, #6c71c4 0 62.5%, #268bd2 0 75%, #2aa198 0 87.5%, #859900 0); }
+[data-theme="neon"] { color-scheme:dark; --bg:#07040f; --ink:#cfefff; --panel:#120a24; --head:#05d9e8; --line:#ff2a6d; --solid:#ff2a6d; --solid-ink:#12020a;
+  --mark:#05d9e8; --mark-ink:#041016; --hot:#2a0f3d; --media:#0b0718; --map:invert(1) grayscale(1) brightness(.8) sepia(1) hue-rotate(240deg) saturate(3.5);
+  --tape:linear-gradient(90deg, #ff2a6d, #b967ff, #05d9e8, #ff9e00, #ff2a6d); }
+[data-theme="neon"] body { background:linear-gradient(rgba(7,4,15,0), #07040f 70%), radial-gradient(ellipse at 15% 0, #3b0f4f, transparent 55%), radial-gradient(ellipse at 85% 5%, #06384a, transparent 55%), radial-gradient(ellipse at 50% 30%, #4a1c0a, transparent 45%), var(--bg); }
+[data-theme="neon"] body::after { content:""; position:fixed; inset:0; z-index:2000; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
+[data-theme="neon"] h1 { color:#fff; text-shadow:0 0 6px #ff2a6d, 0 0 22px #ff2a6d, 0 0 60px #ff2a6d; }
+[data-theme="neon"] :is(h3, .zh, .card .num, #count) { text-shadow:0 0 8px #05d9e8, 0 0 20px rgba(5,217,232,.6); }
+[data-theme="neon"] :is(.card, .mapbox, .menu > div) { box-shadow:0 0 14px rgba(255,42,109,.45), inset 0 0 18px rgba(185,103,255,.15); }
+[data-theme="neon"] .tape { height:4px; box-shadow:0 0 18px #ff2a6d; }
+[data-theme="blueprint"] { color-scheme:dark; --bg:#0b3d91; --ink:#e8f1ff; --panel:#0e47a6; --head:#fff; --line:#bcd4ff; --solid:#e8f1ff; --solid-ink:#0b3d91;
+  --mark:#ffe66d; --mark-ink:#0b2a63; --hot:#1558c4; --media:#0e47a6; --map:invert(1) grayscale(1) brightness(.9) sepia(1) hue-rotate(180deg) saturate(3);
+  --tape:repeating-linear-gradient(90deg, #bcd4ff 0 1px, transparent 1px 12px); }
+[data-theme="blueprint"] body { background-image:linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px); background-size:24px 24px; }
+[data-theme="blueprint"] :is(.card, .mapbox) { border-style:dashed; }
+[data-theme="receipt"] { --bg:#8d8a83; --ink:#222; --panel:#fbfaf4; --head:#111; --line:#333; --solid:#222; --solid-ink:#fbfaf4;
+  --mark:#222; --mark-ink:#fbfaf4; --hot:#efece0; --media:#fbfaf4; --map:grayscale(1) contrast(1.7) brightness(1.05);
+  --tape:repeating-linear-gradient(90deg, #222 0 2px, transparent 2px 5px, #222 5px 9px, transparent 9px 11px);
+  --heavy:"Courier New", Courier, "PingFang HK", monospace; }
+[data-theme="receipt"] .wrap { max-width:620px; background:var(--panel); padding:0 20px; box-shadow:0 10px 40px rgba(0,0,0,.4); }
+[data-theme="receipt"] :is(.card, .grid, .end) { border-style:dashed; }
+[data-theme="receipt"] .card { grid-template-columns:minmax(0, 1fr); border-width:0 0 2px; padding:18px 0; }
+[data-theme="receipt"] .card > *, [data-theme="receipt"] .card .num { grid-column:1; grid-row:auto; }
+[data-theme="receipt"] .card .num { font-size:1.4rem; }
+[data-theme="receipt"] h1 { font-size:clamp(3rem, 10vw, 4.6rem); }
+[data-l] { display:none; }
+html:not([data-lang]) [data-l="en"], [data-lang="en"] [data-l="en"], [data-lang="hant"] [data-l="hant"], [data-lang="hans"] [data-l="hans"] { display:inline; }
+.bar { display:flex; justify-content:flex-end; gap:8px; padding-top:12px; }
+.menu { position:relative; }
+.menu summary { list-style:none; border:2px solid var(--line); background:var(--panel); padding:6px 11px; font-size:.76rem; }
+.menu summary::-webkit-details-marker { display:none; }
+.menu summary::after { content:" ▾"; }
+.menu > div { position:absolute; right:0; top:calc(100% + 4px); z-index:1500; display:grid; gap:4px; min-width:12rem; padding:8px; background:var(--panel); border:3px solid var(--line); }
+.menu button { text-align:left; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--yellow); color:var(--black); font:14px/1.5 var(--mono); }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 var(--mono); }
 .wrap { max-width:1200px; margin:0 auto; padding:0 16px; }
-.tape { height:18px; background:repeating-linear-gradient(-45deg, var(--black) 0 18px, var(--yellow) 18px 36px); border-bottom:3px solid var(--black); }
+.tape { height:18px; background:var(--tape); border-bottom:3px solid var(--line); }
 header { display:flex; flex-wrap:wrap; gap:16px 32px; align-items:flex-end; justify-content:space-between; padding:28px 0 20px; }
-h1 { margin:0; font:900 clamp(3.4rem, 13vw, 9.5rem)/.82 var(--heavy); text-transform:uppercase; letter-spacing:-.02em; }
+h1 { color:var(--head); margin:0; font:900 clamp(3.4rem, 13vw, 9.5rem)/.82 var(--heavy); text-transform:uppercase; letter-spacing:-.02em; }
 h1 small { display:block; font-size:.34em; letter-spacing:.28em; margin-top:.35em; }
 header p { max-width:26rem; margin:0; font-size:1rem; }
 a { color:inherit; text-underline-offset:3px; }
 .open { display:flex; flex-wrap:wrap; gap:0; margin-bottom:-3px; position:relative; }
-.open a { padding:14px 20px; border:3px solid var(--black); background:var(--black); color:var(--yellow); font:800 1.25rem var(--heavy); text-transform:uppercase; text-decoration:none; }
-.open a + a { background:var(--white); color:var(--black); }
-.open a:hover { background:var(--yellow); color:var(--black); }
-.mapbox { border:3px solid var(--black); background:var(--grey); }
+.open a { padding:14px 20px; border:3px solid var(--solid); background:var(--solid); color:var(--solid-ink); font:800 1.25rem var(--heavy); text-transform:uppercase; text-decoration:none; }
+.open a + a { background:var(--panel); color:var(--head); border-color:var(--line); }
+.open a:hover { background:var(--mark); color:var(--mark-ink); }
+.mapbox { border:3px solid var(--line); background:var(--media); }
 #map { height:min(62vh, 560px); min-height:320px; font-family:var(--mono); }
-#map .leaflet-tile-pane { filter:grayscale(1) contrast(1.15); }
-.pin { background:var(--yellow); border:2px solid var(--black); box-shadow:3px 3px 0 var(--black); font:800 12px/22px var(--mono); text-align:center; }
+#map .leaflet-tile-pane { filter:var(--map); }
+.pin { background:var(--mark); color:var(--mark-ink); border:2px solid var(--line); box-shadow:3px 3px 0 var(--line); font:800 12px/22px var(--mono); text-align:center; }
 #note { margin:8px 0 0; font-size:.78rem; }
 .controls { display:grid; gap:10px; margin-top:28px; }
-input { width:100%; padding:14px; font:inherit; font-size:1rem; color:inherit; background:var(--white); border:3px solid var(--black); border-radius:0; }
-input::placeholder { color:#555; }
+input { width:100%; padding:14px; font:inherit; font-size:1rem; color:inherit; background:var(--panel); border:3px solid var(--line); border-radius:0; }
+input::placeholder { color:var(--ink); opacity:.75; }
 .chips { display:flex; flex-wrap:wrap; gap:8px; }
-button { font:700 .76rem var(--mono); text-transform:uppercase; color:var(--black); background:var(--white); border:2px solid var(--black); padding:6px 11px; cursor:pointer; }
-button:hover, button[aria-pressed="true"] { background:var(--black); color:var(--yellow); }
-:focus-visible { outline:3px dashed var(--black); outline-offset:3px; }
+button { font:700 .76rem var(--mono); text-transform:uppercase; color:var(--head); background:var(--panel); border:2px solid var(--line); padding:6px 11px; cursor:pointer; }
+button:hover, button[aria-pressed="true"] { background:var(--solid); color:var(--solid-ink); }
+:focus-visible { outline:3px dashed var(--line); outline-offset:3px; }
 #count { margin:24px 0 8px; font-weight:700; text-transform:uppercase; }
-.grid { border-top:3px solid var(--black); }
-.card { display:grid; grid-template-columns:90px minmax(0, 1fr); column-gap:20px; background:var(--white); border:3px solid var(--black); border-top:0; padding:20px; overflow-wrap:anywhere; scroll-margin:16px; }
+.grid { border-top:3px solid var(--line); }
+.card { display:grid; grid-template-columns:90px minmax(0, 1fr); column-gap:20px; background:var(--panel); border:3px solid var(--line); border-top:0; padding:20px; overflow-wrap:anywhere; scroll-margin:16px; }
 .card > * { grid-column:2; }
-.card:target { background:#fff6bf; }
-.card .num { grid-column:1; grid-row:1 / span 6; margin:0; font:900 3.6rem/1 var(--heavy); }
+.card:target { background:var(--hot); }
+.card .num { color:var(--head); grid-column:1; grid-row:1 / span 6; margin:0; font:900 3.6rem/1 var(--heavy); }
 [hidden] { display:none !important; }
-.where { justify-self:start; margin:0 0 8px; padding:1px 8px; background:var(--black); color:var(--yellow); font-weight:700; font-size:.72rem; text-transform:uppercase; }
-.zh { margin:0; font:900 clamp(2rem, 5vw, 3rem)/1.15 var(--heavy); }
-h3 { margin:0 0 8px; font:800 1.5rem/1.2 var(--heavy); text-transform:uppercase; }
+.where { justify-self:start; margin:0 0 8px; padding:1px 8px; background:var(--solid); color:var(--solid-ink); font-weight:700; font-size:.72rem; text-transform:uppercase; }
+.zh { color:var(--head); margin:0; font:900 clamp(2rem, 5vw, 3rem)/1.15 var(--heavy); }
+h3 { color:var(--head); margin:0 0 8px; font:800 1.5rem/1.2 var(--heavy); text-transform:uppercase; }
 ul { margin:0 0 10px; padding-left:18px; }
 li::marker { content:"▪ "; }
 summary { cursor:pointer; font-weight:700; text-transform:uppercase; }
 dl { margin:8px 0 0; }
 dt { margin-top:10px; font-weight:700; text-transform:uppercase; font-size:.72rem; }
 dd { margin:0; }
-.card footer { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; align-items:center; margin-top:14px; padding-top:12px; border-top:2px dotted var(--black); }
+.card footer { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; align-items:center; margin-top:14px; padding-top:12px; border-top:2px dotted var(--line); }
 .status { font-size:.74rem; text-transform:uppercase; }
-.status.seen { background:var(--yellow); font-weight:700; padding:1px 8px; }
+.status.seen { background:var(--mark); color:var(--mark-ink); font-weight:700; padding:1px 8px; }
 .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
 .map { font-weight:700; }
-#empty { margin:0; padding:40px; text-align:center; background:var(--white); border:3px solid var(--black); border-top:0; }
-.end { margin-top:48px; padding:20px 0 40px; border-top:3px solid var(--black); }
-@media (max-width:600px) { .card { grid-template-columns:minmax(0, 1fr); } .card > *, .card .num { grid-column:1; grid-row:auto; } .card .num { font-size:2rem; } .open, .open a { width:100%; text-align:center; } }
+#empty { margin:0; padding:40px; text-align:center; background:var(--panel); border:3px solid var(--line); border-top:0; }
+.end { margin-top:48px; padding:20px 0 40px; border-top:3px solid var(--line); }
+@media (max-width:600px) { .card { grid-template-columns:minmax(0, 1fr); } .card > *, .card .num { color:var(--head); grid-column:1; grid-row:auto; } .card .num { font-size:2rem; } .open, .open a { width:100%; text-align:center; } }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip, .leaflet-container .leaflet-bar a, .leaflet-container .leaflet-control-attribution { background:var(--panel); color:var(--head); }
+.leaflet-container a, .leaflet-container .leaflet-popup-content a { color:inherit; }
 </style>
 </head>
 <body>
 <div class="tape"></div>
 <div class="wrap">
+<div class="bar">
+  <details class="menu"><summary>{{t:Style}}</summary><div>
+    <button type="button" data-set-theme="hazard">{{t:Hazard}}</button>
+    <button type="button" data-set-theme="solarized-light">Solarized Light</button>
+    <button type="button" data-set-theme="solarized-dark">Solarized Dark</button>
+    <button type="button" data-set-theme="neon">{{t:Neon 2049}}</button>
+    <button type="button" data-set-theme="blueprint">{{t:Blueprint}}</button>
+    <button type="button" data-set-theme="receipt">{{t:Receipt}}</button>
+  </div></details>
+  <details class="menu"><summary>{{t:Language}}</summary><div>
+    <button type="button" data-set-lang="en" lang="en">English</button>
+    <button type="button" data-set-lang="hant" lang="zh-Hant">繁體中文</button>
+    <button type="button" data-set-lang="hans" lang="zh-Hans">简体中文（普通话）</button>
+  </div></details>
+</div>
 <header>
   <h1>Ground<small>Truth · 五金</small></h1>
-  <p>Hardware and fabrication in Hong Kong and Shenzhen, and what the map pin doesn’t tell you.</p>
+  <p>{{t:Hardware and fabrication in Hong Kong and Shenzhen, and what the map pin doesn’t tell you.}}</p>
 </header>
 <main>
   <nav class="open" aria-label="Take these pins with you">
-    <a id="route" href="{{REPO}}" target="_blank" rel="noopener" hidden>Open pins in Google Maps ↗</a>
-    <a href="places.kml" download>Download KML</a>
+    <a id="route" href="{{REPO}}" target="_blank" rel="noopener" hidden>{{t:Open pins in Google Maps}} ↗</a>
+    <a href="places.kml" download>{{t:Download KML}}</a>
   </nav>
   <div class="mapbox"><div id="map" role="region" aria-label="Map of places"></div></div>
   <p id="note"></p>
@@ -85,15 +146,31 @@ dd { margin:0; }
   <div class="grid">
 {{CARDS}}
   </div>
-  <p id="empty" hidden>Nothing here yet. <a href="{{REPO}}/blob/main/CONTRIBUTING.md">Add the first one.</a></p>
+  <p id="empty" hidden>{{t:Nothing here yet.}} <a href="{{REPO}}/blob/main/CONTRIBUTING.md">{{t:Add the first one.}}</a></p>
 </main>
 <footer class="end">
-  <p>Know a place? <a href="{{REPO}}/blob/main/CONTRIBUTING.md">Contribute</a>, or point your AI agent at <a href="{{REPO}}/blob/main/AGENTS.md">AGENTS.md</a>.</p>
-  <p>Content <a href="{{REPO}}/blob/main/LICENSE">CC BY 4.0</a>. No analytics. The map loads from OpenStreetMap and unpkg.</p>
+  <p>{{t:Know a place?}} <a href="{{REPO}}/blob/main/CONTRIBUTING.md">{{t:Contribute}}</a> · {{t:Or point your AI agent at}} <a href="{{REPO}}/blob/main/AGENTS.md">AGENTS.md</a></p>
+  <p>{{t:Content}} <a href="{{REPO}}/blob/main/LICENSE">CC BY 4.0</a> · {{t:No analytics. The map loads from OpenStreetMap and unpkg.}}</p>
 </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
+const root = document.documentElement;
+const WORDS = {
+  en: { html: "en", title: "ground-truth · hardware in Hong Kong and Shenzhen", search: "Search: screws, rubber, 五金, Reclamation…",
+    count: (n) => `${n} ${n === 1 ? "place" : "places"}`, copied: "Copied", failed: "Copy failed",
+    note: (n, m) => `${n} on the map${m ? `, ${m} without a pin` : ""}. Google Maps opens them as a walking route (up to 11 stops; phone browsers may show fewer).` },
+  hant: { html: "zh-Hant", title: "ground-truth · 香港及深圳五金", search: "搜尋：螺絲、橡膠、五金、新填地街…",
+    count: (n) => `${n} 個地點`, copied: "已複製", failed: "複製失敗",
+    note: (n, m) => `地圖上有 ${n} 個地點${m ? `，${m} 個未有座標` : ""}。Google 地圖會以步行路線開啟（最多 11 站；手機瀏覽器可能顯示較少）。` },
+  hans: { html: "zh-Hans", title: "ground-truth · 香港和深圳五金", search: "搜索：螺丝、橡胶、五金、新填地街…",
+    count: (n) => `${n} 个地点`, copied: "已复制", failed: "复制失败",
+    note: (n, m) => `地图上有 ${n} 个地点${m ? `，${m} 个没有坐标` : ""}。Google 地图会以步行路线打开（最多 11 站；手机浏览器可能显示得更少）。` },
+};
+let lang = WORDS[root.dataset.lang] ? root.dataset.lang : "en";
+const words = () => WORDS[lang];
+// Translated text carries every language; read only the one on screen.
+const shownText = (el) => (el.querySelector(`[data-l="${lang}"]`) || el).textContent;
 const q = document.getElementById("q");
 const cards = [...document.querySelectorAll(".card")];
 const pick = { city: "", hood: "" };
@@ -109,9 +186,9 @@ if (map) {
   for (const card of cards.filter((c) => c.dataset.lat)) {
     const label = document.createElement("a");
     label.href = `#${card.id}`;
-    label.textContent = card.querySelector("h3").textContent;
+    label.innerHTML = card.querySelector("h3").innerHTML;
     const icon = L.divIcon({ className: "pin", html: String(+card.id.slice(1)), iconSize: [26, 26] });
-    pins.set(card, L.marker([card.dataset.lat, card.dataset.lng], { icon, title: label.textContent }).bindPopup(label));
+    pins.set(card, L.marker([card.dataset.lat, card.dataset.lng], { icon, title: shownText(card.querySelector("h3")) }).bindPopup(label));
   }
 } else {
   document.querySelector(".mapbox").hidden = true;
@@ -131,9 +208,8 @@ function sync() {
     route.href = url;
   }
   const missing = cards.filter((c) => !c.hidden).length - placed.length;
-  document.getElementById("note").textContent = `${placed.length} on the map` +
-    (missing ? `, ${missing} without a pin` : "") +
-    ". Google Maps opens them as a walking route (up to 11 stops; phone browsers may show fewer).";
+  document.getElementById("note").textContent = words().note(placed.length, missing);
+  document.getElementById("count").textContent = words().count(cards.filter((c) => !c.hidden).length);
   if (!map) return;
   for (const [card, pin] of pins) card.hidden ? pin.remove() : pin.addTo(map);
   if (placed.length) map.fitBounds(placed.map((c) => [c.dataset.lat, c.dataset.lng]), { padding: [30, 30], maxZoom: 17, animate: false });
@@ -149,17 +225,16 @@ for (const button of document.querySelectorAll("[data-show]")) {
 }
 
 function apply() {
-  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
   let shown = 0;
   for (const card of cards) {
     const text = card.textContent.toLowerCase();
     card.hidden = !((!pick.city || card.dataset.city === pick.city)
       && (!pick.hood || card.dataset.hood === pick.hood)
-      && words.every((word) => text.includes(word)));
+      && terms.every((term) => text.includes(term)));
     if (!card.hidden) shown++;
   }
   for (const b of buttons("hood")) b.hidden = pick.city !== "" && !b.dataset.in.split(" ").includes(pick.city);
-  document.getElementById("count").textContent = `${shown} ${shown === 1 ? "place" : "places"}`;
   document.getElementById("empty").hidden = shown > 0;
   sync();
 }
@@ -178,14 +253,48 @@ for (const kind of ["city", "hood"]) {
 }
 for (const button of document.querySelectorAll("[data-copy]")) {
   button.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(button.dataset.copy); button.textContent = "Copied"; }
-    catch { button.textContent = "Copy failed"; }
-    setTimeout(() => { button.textContent = "Copy address"; }, 1500);
+    const label = button.dataset.label ??= button.innerHTML;
+    try { await navigator.clipboard.writeText(button.dataset.copy); button.textContent = words().copied; }
+    catch { button.textContent = words().failed; }
+    setTimeout(() => { button.innerHTML = label; }, 1500);
+  });
+}
+function show(key, value) {
+  root.dataset[key] = value;
+  for (const b of document.querySelectorAll(`[data-set-${key}]`)) b.setAttribute("aria-pressed", b.getAttribute(`data-set-${key}`) === value);
+}
+function setLang(value) {
+  lang = WORDS[value] ? value : "en";
+  show("lang", lang);
+  root.lang = words().html;
+  document.title = words().title;
+  q.placeholder = words().search;
+  for (const [card, pin] of pins) {
+    pin.options.title = shownText(card.querySelector("h3"));
+    if (pin.getElement()) pin.getElement().title = pin.options.title;
+  }
+  sync();
+}
+const menus = [...document.querySelectorAll(".menu")];
+const closeMenus = (except) => { for (const m of menus) if (m !== except) m.open = false; };
+document.addEventListener("click", (e) => closeMenus(e.target.closest(".menu")));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenus(); });
+for (const button of document.querySelectorAll("[data-set-theme], [data-set-lang]")) {
+  button.addEventListener("click", () => {
+    if (button.dataset.setTheme) {
+      show("theme", button.dataset.setTheme);
+      map?.invalidateSize(); // Receipt narrows the page
+      sync();
+    } else setLang(button.dataset.setLang);
+    const key = button.dataset.setTheme ? "theme" : "lang";
+    try { localStorage.setItem(key, root.dataset[key]); } catch {}
+    closeMenus();
   });
 }
 q.addEventListener("input", apply);
 document.querySelector(".controls").hidden = false;
-sync();
+show("theme", root.dataset.theme);
+setLang(lang);
 </script>
 </body>
 </html>

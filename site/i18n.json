@@ -1,0 +1,302 @@
+{
+ "Style": [
+  "風格",
+  "风格"
+ ],
+ "Language": [
+  "語言",
+  "语言"
+ ],
+ "Hazard": [
+  "警示黃",
+  "警示黄"
+ ],
+ "Neon 2049": [
+  "霓虹 2049",
+  "霓虹 2049"
+ ],
+ "Blueprint": [
+  "藍圖",
+  "蓝图"
+ ],
+ "Receipt": [
+  "收據",
+  "收据"
+ ],
+ "Hardware and fabrication in Hong Kong and Shenzhen, and what the map pin doesn’t tell you.": [
+  "香港及深圳的五金與加工，以及地圖圖釘沒有告訴你的事。",
+  "香港和深圳的五金与加工，以及地图图钉没告诉你的事。"
+ ],
+ "Open pins in Google Maps": [
+  "在 Google 地圖開啟",
+  "在 Google 地图中打开"
+ ],
+ "Download KML": [
+  "下載 KML",
+  "下载 KML"
+ ],
+ "Nothing here yet.": [
+  "暫時未有資料。",
+  "暂时还没有内容。"
+ ],
+ "Add the first one.": [
+  "新增第一個。",
+  "添加第一个。"
+ ],
+ "Know a place?": [
+  "有好地方介紹？",
+  "知道好去处？"
+ ],
+ "Contribute": [
+  "投稿",
+  "投稿"
+ ],
+ "Or point your AI agent at": [
+  "或讓你的 AI 代理閱讀",
+  "或让你的 AI 代理阅读"
+ ],
+ "Content": [
+  "內容",
+  "内容"
+ ],
+ "No analytics. The map loads from OpenStreetMap and unpkg.": [
+  "不設追蹤分析。地圖由 OpenStreetMap 及 unpkg 載入。",
+  "没有任何统计追踪。地图从 OpenStreetMap 和 unpkg 加载。"
+ ],
+ "Details": [
+  "詳情",
+  "详情"
+ ],
+ "Show pin": [
+  "顯示位置",
+  "显示位置"
+ ],
+ "Copy address": [
+  "複製地址",
+  "复制地址"
+ ],
+ "Map": [
+  "地圖",
+  "地图"
+ ],
+ "Edit": [
+  "編輯",
+  "编辑"
+ ],
+ "Recommended, not yet visited": [
+  "獲推薦，未實地到訪",
+  "有人推荐，尚未实地探访"
+ ],
+ "Verified {}": [
+  "已於 {} 核實",
+  "已于 {} 核实"
+ ],
+ "Address": [
+  "地址",
+  "地址"
+ ],
+ "Chinese address": [
+  "中文地址",
+  "中文地址"
+ ],
+ "Nearest MTR": [
+  "最近港鐵站",
+  "最近的港铁站"
+ ],
+ "Phone": [
+  "電話",
+  "电话"
+ ],
+ "Hours": [
+  "營業時間",
+  "营业时间"
+ ],
+ "Notes": [
+  "備註",
+  "备注"
+ ],
+ "Source": [
+  "資料來源",
+  "信息来源"
+ ],
+ "Hong Kong": [
+  "香港",
+  "香港"
+ ],
+ "Shenzhen": [
+  "深圳",
+  "深圳"
+ ],
+ "Aberdeen": [
+  "香港仔",
+  "香港仔"
+ ],
+ "Cheung Sha Wan": [
+  "長沙灣",
+  "长沙湾"
+ ],
+ "Mong Kok": [
+  "旺角",
+  "旺角"
+ ],
+ "Yau Ma Tei": [
+  "油麻地",
+  "油麻地"
+ ],
+ "Sham Shui Po": [
+  "深水埗",
+  "深水埗"
+ ],
+ "Not yet placed": [
+  "位置未明",
+  "位置未明"
+ ],
+ "HK Hardware group": [
+  "HK Hardware 群組",
+  "HK Hardware 群组"
+ ],
+ "Aberdeen (South Island Line)": [
+  "香港仔（南港島綫）",
+  "香港仔（南港岛线）"
+ ],
+ "Mong Kok (Tsuen Wan / Kwun Tong lines)": [
+  "旺角（荃灣綫／觀塘綫）",
+  "旺角（荃湾线／观塘线）"
+ ],
+ "Canton Road Hardware Shops": [
+  "廣東道五金舖",
+  "广东道五金店"
+ ],
+ "Drill bits, Hing Wah Building": [
+  "興華大廈鑽嘴",
+  "兴华大厦钻头"
+ ],
+ "Shop 328": [
+  "328 號舖",
+  "328 号铺"
+ ],
+ "Custom machining": [
+  "訂製機械加工",
+  "定制机加工"
+ ],
+ "Cluster of hardware shops along Canton Road": [
+  "廣東道沿路的五金舖群",
+  "广东道沿线的五金店聚集区"
+ ],
+ "Good for finding odd screws and specialty hardware": [
+  "適合搵冷門螺絲及特殊五金",
+  "适合淘冷门螺丝和特殊五金"
+ ],
+ "Canton Road has multiple hardware shops in close proximity": [
+  "廣東道有多間五金舖相鄰",
+  "广东道上多家五金店彼此相邻"
+ ],
+ "Worth walking the stretch to compare stock and prices": [
+  "值得沿街行一轉比較貨品及價錢",
+  "值得沿街走一圈，比较货品和价格"
+ ],
+ "Good for hard-to-find fasteners and specialty items": [
+  "適合搵難找的緊固件及特殊貨品",
+  "适合找难买的紧固件和特殊物件"
+ ],
+ "Tools and hardware": [
+  "工具及五金",
+  "工具和五金"
+ ],
+ "Drill bits": [
+  "鑽嘴",
+  "钻头"
+ ],
+ "Shop name and unit are unknown; the pin is on the building": [
+  "店名及舖位不明；圖釘標示的是大廈",
+  "店名和铺位不详；图钉标的是大厦"
+ ],
+ "Speciality: screws, nuts, bolts, fasteners": [
+  "專營：螺絲、螺母、螺栓、緊固件",
+  "专营：螺丝、螺母、螺栓、紧固件"
+ ],
+ "Carries screw types that are rare elsewhere": [
+  "有別處少見的螺絲款式",
+  "有别处少见的螺丝型号"
+ ],
+ "Well stocked with all types of screws, nuts and bolts": [
+  "各類螺絲、螺母、螺栓貨源充足",
+  "各类螺丝、螺母、螺栓备货齐全"
+ ],
+ "Go-to place for any project needing bolt supplies": [
+  "做項目要買螺栓的首選",
+  "做项目需要螺栓时的首选"
+ ],
+ "Saturday: 9 AM–12:30 PM, 1:30–5:30 PM": [
+  "星期六：上午 9:00–下午 12:30，下午 1:30–5:30",
+  "周六：9:00–12:30，13:30–17:30"
+ ],
+ "Sunday: Closed": [
+  "星期日：休息",
+  "周日：休息"
+ ],
+ "Monday–Friday: 9 AM–6 PM": [
+  "星期一至五：上午 9:00–下午 6:00",
+  "周一至周五：9:00–18:00"
+ ],
+ "Google reviewers describe the staff as knowledgeable and approachable": [
+  "Google 評論指店員專業、親切",
+  "Google 评价称店员专业、好沟通"
+ ],
+ "Google rating: 3.9 (64 reviews)": [
+  "Google 評分：3.9（64 則評論）",
+  "Google 评分：3.9（64 条评价）"
+ ],
+ "Good for obscure / specific fasteners that other shops don't carry": [
+  "適合搵其他店舖沒有的冷門／指定緊固件",
+  "适合找别家没有的冷门或指定规格紧固件"
+ ],
+ "Hardware": [
+  "五金",
+  "五金"
+ ],
+ "Rubber and hydraulic systems": [
+  "橡膠及油壓系統",
+  "橡胶和液压系统"
+ ],
+ "Rubber supplies": [
+  "橡膠用品",
+  "橡胶用品"
+ ],
+ "Fixing anchors, thread repair tools, hex bolts and screws (unverified, from a trade directory)": [
+  "拉爆螺絲、螺紋修復工具、六角螺栓及螺絲（未核實，資料來自行業名錄）",
+  "膨胀锚栓、螺纹修复工具、六角螺栓和螺丝（未核实，来自行业名录）"
+ ],
+ "Stock comes from an [HKTDC directory listing](https://sourcing.hktdc.com/en/Supplier-Store-Directory/Sein-Cheong-Hardware-Co-Ltd-/1X042FHA)": [
+  "貨品資料來自[香港貿發局名錄](https://sourcing.hktdc.com/en/Supplier-Store-Directory/Sein-Cheong-Hardware-Co-Ltd-/1X042FHA)",
+  "货品信息来自[香港贸发局名录](https://sourcing.hktdc.com/en/Supplier-Store-Directory/Sein-Cheong-Hardware-Co-Ltd-/1X042FHA)"
+ ],
+ "Building materials, specialising in metal wire": [
+  "建築材料，專營金屬線材",
+  "建筑材料，专营金属线材"
+ ],
+ "Location unknown; \"328\" may be a unit or street number": [
+  "位置不明；「328」可能是舖號或街道門牌",
+  "位置不详；“328”可能是铺号或门牌号"
+ ],
+ "Multiple locations": [
+  "多間分店",
+  "多家分店"
+ ],
+ "General hardware store with several branches": [
+  "綜合五金舖，有多間分店",
+  "综合五金店，有多家分店"
+ ],
+ "Recommended as a favourite": [
+  "熱門推薦",
+  "口碑推荐"
+ ],
+ "The Aberdeen branch is particularly well stocked, with a large selection": [
+  "香港仔分店貨源特別充足，選擇多",
+  "香港仔分店备货特别充足，选择很多"
+ ],
+ "[All Wing Kee locations (Google Maps search)](https://maps.app.goo.gl/NYUfQMQDx9BBqk6B9)": [
+  "[榮記五金所有分店（Google 地圖搜尋）](https://maps.app.goo.gl/NYUfQMQDx9BBqk6B9)",
+  "[荣记五金所有分店（Google 地图搜索）](https://maps.app.goo.gl/NYUfQMQDx9BBqk6B9)"
+ ]
+}

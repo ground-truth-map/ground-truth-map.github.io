@@ -13,6 +13,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "https://github.com/ground-truth-map/ground-truth-map.github.io"
 FIELD = re.compile(r"^\*\*(.+?):\*\*\s*(.*)$")
 LINK = re.compile(r"\[([^\]]+)\]\((https://[^\s)]+)\)")
+# English text -> [Traditional, Simplified]. Anything missing shows in English.
+WORDS = json.loads((ROOT / "site" / "i18n.json").read_text(encoding="utf-8"))
 
 
 def parse(path):
@@ -45,8 +47,18 @@ def inline(text):
     return "".join(out)
 
 
+def tr(text, key=None, *args):
+    """Escaped text in every language we have for it."""
+    other = WORDS.get(key or text)
+    if not other:
+        return inline(text)
+    return "".join(f'<span data-l="{code}" lang="{tag}">{inline(value.format(*args) if args else value)}</span>'
+                   for code, tag, value in zip(("en", "hant", "hans"), ("en", "zh-Hant", "zh-Hans"), [text, *other]))
+
+
 def pretty(slug):
-    return "Not yet placed" if slug == "unsorted" else slug.replace("-", " ").title()
+    special = {"unsorted": "Not yet placed", "multiple": "Multiple locations"}
+    return special.get(slug) or slug.replace("-", " ").title()
 
 
 def point(f):
@@ -79,13 +91,13 @@ def card(number, city, hood, path):
     parts = [f'<article class="card" data-city="{html.escape(city)}" data-hood="{html.escape(hood)}" id="p{number}"'
              + (f' data-lat="{at[0]}" data-lng="{at[1]}"' if at else "") + ">"]
     parts.append(f'<p class="num">{number:02d}</p>')
-    parts.append(f'<p class="where">{html.escape(pretty(hood))}</p>')
+    parts.append(f'<p class="where">{tr(pretty(hood))}</p>')
     if chinese:
         parts.append(f'<p class="zh" lang="{"zh-Hans" if city == "shenzhen" else "zh-Hant"}">{html.escape(chinese)}</p>')
-    parts.append(f"<h3>{inline(title)}</h3>")
+    parts.append(f"<h3>{tr(title)}</h3>")
     stocks = f.get("What they stock / what they do", [])
     if stocks:
-        parts.append("<ul>" + "".join(f"<li>{inline(s)}</li>" for s in stocks) + "</ul>")
+        parts.append("<ul>" + "".join(f"<li>{tr(s)}</li>" for s in stocks) + "</ul>")
 
     facts = [("Address", [address] if address else []),
              ("Chinese address", f.get("Chinese address", [])),
@@ -94,20 +106,20 @@ def card(number, city, hood, path):
              ("Hours", f.get("Hours", [])),
              ("Notes", f.get("Notes", [])),
              ("Source", f.get("Source", []))]
-    rows = "".join(f"<dt>{k}</dt>" + "".join(f"<dd>{inline(v)}</dd>" for v in vs) for k, vs in facts if vs)
+    rows = "".join(f"<dt>{tr(k)}</dt>" + "".join(f"<dd>{tr(v)}</dd>" for v in vs) for k, vs in facts if vs)
     if rows:
-        parts.append(f"<details><summary>Details</summary><dl>{rows}</dl></details>")
+        parts.append(f"<details><summary>{tr('Details')}</summary><dl>{rows}</dl></details>")
 
-    status = f"Verified {verified}" if visited else "Recommended, not yet visited"
-    parts.append(f'<footer><span class="status{" seen" if visited else ""}">{html.escape(status)}</span><span class="actions">')
+    status = tr(f"Verified {verified}", "Verified {}", verified) if visited else tr("Recommended, not yet visited")
+    parts.append(f'<footer><span class="status{" seen" if visited else ""}">{status}</span><span class="actions">')
     if at:
-        parts.append('<button type="button" data-show>Show pin</button>')
+        parts.append('<button type="button" data-show>' + tr("Show pin") + '</button>')
     if address:
-        parts.append(f'<button type="button" data-copy="{html.escape(address)}">Copy address</button>')
+        parts.append(f'<button type="button" data-copy="{html.escape(address)}">{tr("Copy address")}</button>')
     if maps:
-        parts.append(f'<a class="map" href="{html.escape(maps)}" rel="noopener">Map ↗</a>')
+        parts.append(f'<a class="map" href="{html.escape(maps)}" rel="noopener">{tr("Map")} ↗</a>')
     source_url = f"{REPO}/blob/main/{quote(path.relative_to(ROOT).as_posix())}"
-    parts.append(f'<a href="{source_url}">Edit</a></span></footer></article>')
+    parts.append(f'<a href="{source_url}">{tr("Edit")}</a></span></footer></article>')
     return "".join(parts), (title, at) if at else None
 
 
@@ -127,12 +139,13 @@ def build():
                 places.append(place)
 
     chip = lambda kind, value, label, extra="": (
-        f'<button type="button" data-{kind}="{html.escape(value)}" aria-pressed="false"{extra}>{html.escape(label)}</button>')
+        f'<button type="button" data-{kind}="{html.escape(value)}" aria-pressed="false"{extra}>{tr(label)}</button>')
     city_chips = "".join(chip("pick-city", c, pretty(c)) for c in cities)
     hood_chips = "".join(chip("pick-hood", h, pretty(h), f' data-in="{" ".join(sorted(hoods[h]))}"')
                          for h in sorted(hoods, key=lambda h: (h == "unsorted", h)))
 
     page = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
+    page = re.sub(r"\{\{t:([^}]+)\}\}", lambda m: tr(m[1]), page)
     for key, value in {"CITIES": city_chips, "HOODS": hood_chips, "CARDS": "\n".join(cards),
                        "COUNT": str(len(cards)), "REPO": REPO}.items():
         page = page.replace("{{" + key + "}}", value)
