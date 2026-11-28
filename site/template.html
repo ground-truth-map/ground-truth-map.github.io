@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://unpkg.com; script-src 'unsafe-inline' https://unpkg.com; img-src data: https://tile.openstreetmap.org">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://unpkg.com; script-src 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <meta name="description" content="Hardware and fabrication places in Hong Kong and Shenzhen, with what the map pin does not tell you.">
 <script>try { for (const k of ["theme", "lang"]) { const v = localStorage.getItem(k); if (v) document.documentElement.dataset[k] = v; } } catch {}</script>
@@ -85,11 +85,13 @@ button:hover, button[aria-pressed="true"] { background:var(--solid); color:var(-
 .card { display:grid; grid-template-columns:90px minmax(0, 1fr); column-gap:20px; background:var(--panel); border:3px solid var(--line); border-top:0; padding:20px; overflow-wrap:anywhere; scroll-margin:16px; }
 .card > * { grid-column:2; }
 .card:target { background:var(--hot); }
-.card .num { color:var(--head); grid-column:1; grid-row:1 / span 6; margin:0; font:900 3.6rem/1 var(--heavy); }
+.card .num { color:var(--head); grid-column:1; grid-row:1 / span 8; margin:0; font:900 3.6rem/1 var(--heavy); }
 [hidden] { display:none !important; }
 .where { justify-self:start; margin:0 0 8px; padding:1px 8px; background:var(--solid); color:var(--solid-ink); font-weight:700; font-size:.72rem; text-transform:uppercase; }
 .zh { color:var(--head); margin:0; font:900 clamp(2rem, 5vw, 3rem)/1.15 var(--heavy); }
 h3 { color:var(--head); margin:0 0 8px; font:800 1.5rem/1.2 var(--heavy); text-transform:uppercase; }
+.photo { justify-self:start; margin:4px 0 12px; }
+.photo img { display:block; width:100%; max-width:340px; height:auto; border:3px solid var(--line); }
 ul { margin:0 0 10px; padding-left:18px; }
 li::marker { content:"▪ "; }
 summary { cursor:pointer; font-weight:700; text-transform:uppercase; }

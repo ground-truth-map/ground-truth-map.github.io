@@ -14,6 +14,8 @@ Copy this file into `cities/<city>/shops/<neighbourhood>/`, rename it, and fill 
 **Neighbourhood:** [the name locals use]
 **Nearest MTR:** [metro station + exit]
 
+**Photo:** [optional: photos/<city>/<name>.jpg, faces blurred; see CONTRIBUTING.md]
+
 **What they stock / what they do:**
 - [Item]
 

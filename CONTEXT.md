@@ -19,7 +19,7 @@ The area name locals would use for where something is. The nearest metro station
 _Avoid_: district, neighborhood directory
 
 **Source**:
-The group or channel a piece of knowledge came from. A person is named only with their consent.
+The group or channel a piece of knowledge came from. A person is named only with their consent. `User Contribution` means it came from a contributor and no group or channel.
 
 **Recommended**:
 Someone has vouched for it, but nobody has checked it in person for the wiki.

@@ -14,6 +14,7 @@ A place may be pinned on a map, but what it stocks, what to ask for and whether 
 cities/
   hong-kong/shops/<neighbourhood>/
   shenzhen/shops/<neighbourhood>/
+photos/<city>/       — optional, faces blurred
 templates/shop-entry.md
 CONTEXT.md        — what the words mean
 ```

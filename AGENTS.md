@@ -30,7 +30,8 @@ Every fact traces to your person or to a page you opened and link in the Entry. 
 - **Coordinates:** copy them from the opened pin's URL (the numbers after `!3d` and `!4d`).
 - **Shared map lists:** each note belongs to one pin. Open the list and match them there; flattened page text shifts notes onto neighbouring places. A building or closed pin with a note may not be the Shop itself, so ask.
 - **Verified:** a date only when your person says they visited and gives it. Otherwise `not yet`.
-- **People:** write the group as the Source. Chat messages and reviews are summarised in your own words, without names.
+- **Photos:** only one your person took or may share. **Every face must be obscured before the photo is committed, uploaded or published**, including turned, distant and reflected faces. Keep the GPS position in the metadata and strip all other metadata. Follow Photos in [CONTRIBUTING.md](CONTRIBUTING.md), look at the result yourself and show it to your person; tell them if it carries a GPS position. A prefilled link carries text only, so a photo needs a pull request from their fork or their own upload.
+- **People:** write the group as the Source, or `User Contribution` when it comes from your person alone. Chat messages and reviews are summarised in your own words, without names.
 
 ## Pull request checks
 

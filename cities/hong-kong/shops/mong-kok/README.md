@@ -13,3 +13,4 @@ Dense commercial and residential neighbourhood in Kowloon. Major shopping, elect
 - [Lexgo Industrial](lexgo-industrial.md) — rubber, hydraulics
 - [Sein Cheong Hardware](sein-cheong-hardware.md) — fixings and fasteners
 - [Hing Wah Building](hing-wah-building-drill-bits.md) — drill bits
+- [Wan Kee Metal Stars](wan-kee-metal-stars.md) (雲記五金) — safety wires, cables, ropes, chains

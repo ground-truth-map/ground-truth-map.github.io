@@ -7,11 +7,13 @@ import html
 import json
 import pathlib
 import re
+import shutil
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "https://github.com/ground-truth-map/ground-truth-map.github.io"
 FIELD = re.compile(r"^\*\*(.+?):\*\*\s*(.*)$")
+PHOTO = re.compile(r"photos/[a-z0-9-]+/[a-z0-9-]+\.jpg$")
 LINK = re.compile(r"\[([^\]]+)\]\((https://[^\s)]+)\)")
 # English text -> [Traditional, Simplified]. Anything missing shows in English.
 WORDS = json.loads((ROOT / "site" / "i18n.json").read_text(encoding="utf-8"))
@@ -74,6 +76,11 @@ def kml(places):
             f"<Document><name>ground-truth</name>{marks}</Document></kml>")
 
 
+def photos(f):
+    """The Entry's photo paths that really are files under photos/."""
+    return [p for p in f.get("Photo", []) if PHOTO.match(p) and (ROOT / p).is_file() and not (ROOT / p).is_symlink()]
+
+
 def card(number, city, hood, path):
     title, f = parse(path)
     at = point(f)
@@ -95,6 +102,8 @@ def card(number, city, hood, path):
     if chinese:
         parts.append(f'<p class="zh" lang="{"zh-Hans" if city == "shenzhen" else "zh-Hant"}">{html.escape(chinese)}</p>')
     parts.append(f"<h3>{tr(title)}</h3>")
+    for photo in photos(f):
+        parts.append(f'<a class="photo" href="{photo}" target="_blank"><img src="{photo}" alt="{html.escape(title)}" loading="lazy"></a>')
     stocks = f.get("What they stock / what they do", [])
     if stocks:
         parts.append("<ul>" + "".join(f"<li>{tr(s)}</li>" for s in stocks) + "</ul>")
@@ -151,6 +160,9 @@ def build():
         page = page.replace("{{" + key + "}}", value)
     out = ROOT / "_site"
     out.mkdir(exist_ok=True)
+    shutil.rmtree(out / "photos", ignore_errors=True)
+    if (ROOT / "photos").is_dir():
+        shutil.copytree(ROOT / "photos", out / "photos", ignore=shutil.ignore_patterns(".*"))
     (out / "index.html").write_text(page, encoding="utf-8")
     (out / "places.kml").write_text(kml(places), encoding="utf-8")
     print(f"{len(places)} pins, {len(cards)} entries -> _site/index.html")

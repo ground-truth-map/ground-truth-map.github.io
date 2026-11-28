@@ -25,6 +25,14 @@ jobs:
           git diff -z --no-renames --name-only --diff-filter=AM "$BASE...$HEAD" > changed
           fail=0
           while IFS= read -r -d '' f; do
+            if [[ "$f" == photos/* ]]; then
+              if [[ ! "$f" =~ ^photos/[a-z0-9-]+/[a-z0-9-]+\.jpg$ || -L "$f" ]]; then
+                echo "ERROR: $f must be photos/<city>/<name>.jpg"; fail=1
+              elif ! python3 tools/check_photo.py "$f"; then
+                fail=1
+              fi
+              continue
+            fi
             [[ "$f" == cities/* ]] || continue
             if [[ "$f" != *.md || -L "$f" ]]; then
               echo "ERROR: $f: only Markdown files are allowed under cities/"; fail=1; continue

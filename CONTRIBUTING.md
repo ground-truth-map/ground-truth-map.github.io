@@ -17,7 +17,17 @@ Not wanted: chain stores, tourist information, opinions without practical detail
 
 - **Recommended** means someone vouched for it. **Verified** means someone visited, on the date given.
 - Mark anything you are not sure of as `[unverified]`.
-- **Source** names the group or channel. Do not name or quote a person without their consent.
+- **Source** names the group or channel, or `User Contribution` when it is your own knowledge. Do not name or quote a person without their consent.
+
+## Photos
+
+Optional. Add only a photo you took, or have permission to share under CC BY 4.0.
+
+1. Obscure every face. Keep the GPS position in the metadata and strip everything else. On macOS: `swift tools/blur_faces.swift original.jpg photos/<city>/<name>.jpg`. Elsewhere, do both with an image editor, then run `python3 tools/check_photo.py <file>`.
+2. Open the result and check every face, including turned and distant ones. Cover a missed one by adding its box: `x,y,w,h` in pixels from the top left.
+3. Add `**Photo:** photos/<city>/<name>.jpg` to the Entry.
+
+The published file shows where it was taken, so check that you are happy to share that. Commit only the blurred copy: Git keeps every version. A maintainer reviews every pull request with a photo.
 
 ## Language and Style
 
