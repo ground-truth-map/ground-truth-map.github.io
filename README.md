@@ -22,6 +22,8 @@ A Neighbourhood is the area name locals would use. The nearest metro station is 
 
 Fork, add or edit Entries, and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Using an AI agent? Point it at this repository and tell it what you know; it will follow [AGENTS.md](AGENTS.md).
+
 Maintainers review pull requests. Trusted contributors (5 merged pull requests, added by a maintainer) can have pull requests that only add new Entries merged automatically.
 
 ## Principles
